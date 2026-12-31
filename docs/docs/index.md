@@ -26,10 +26,11 @@ Designed to be clean and informative without the drama — a medical chart, not 
 
 ### Async (Client-Side After Load)
 
+- **Session Summary & copy** — cross-card rollup with one-click JSON export (`Copy`) for bug reports and opsec audits.
 - **Browser properties** — User-Agent Client Hints, platform, language, screen resolution, colour depth, CPU cores, device memory, connection type, timezone, Do Not Track, and cookie status.
 - **Privacy & bot signals** — viewport and window geometry, touch points, PDF viewer, WebDriver flag, Global Privacy Control, media devices, and Permissions API states.
 - **Browser fingerprint** — [ThumbmarkJS](https://github.com/thumbmarkjs/thumbmarkjs) browser, OS, and system attributes hash.
-- **Storage observables** — visit counters across cookies, `localStorage`, `sessionStorage`, IndexedDB, Cache API, and favicon ETag cache revalidation to spot selective clearing.
+- **Storage observables** — visit counters across cookies, `localStorage`, `sessionStorage`, IndexedDB, Cache API, and `/api/probe/etag` cache revalidation to spot selective clearing.
 - **IP threat intelligence** — VPN, proxy, Tor, hosting flags, and org info via [IPinfo.io](https://ipinfo.io) (public IPs only, Bearer token auth).
 - **Leak & opsec checks** — WebRTC local LAN IP exposure, WebGL GPU/renderer string, Canvas/Audio/Font fingerprint surfaces, Storage Quota, UA vs. Client Hints/ThumbmarkJS consistency, and Timezone vs. IP GeoIP longitude consistency.
 - **XS-Leak exposures** — probes 7 live cross-site image-redirect endpoints (Microsoft, Amazon, Reddit, Instagram, Pinterest, Spotify, and Telegram) via `app/lib/xsleak_targets.py`. Protected or logged-out browsers report **No Leak**; dead/4xx/CORP-blocked/SameSite-immune targets were pruned.

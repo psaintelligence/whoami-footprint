@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.5] - 2027-01-01
+
+### Fixed
+- Aligned Session Summary SSR skeleton rows (`Opsec Leaks`, `XS-Leaks`) with client-side rendering to eliminate stale `Logins` row flash.
+- Removed unreachable duplicate HTTP `429` handler in `app/routes/api.py` and unused helpers in `app/lib/rate_limit.py` and `app/lib/state.py`.
+- Updated `scripts/fetch-vendor.sh` warning path (`scripts/vendor.env`), `docs/docs/index.md` (Session Summary & `/api/probe/etag`), `docs/docs/configuration.md` (`STATE_ENABLED`/`STATE_RETENTION_DAYS`), `.github/workflows/docs.yml` (`concurrency:`), and repo-local `.agents/` docs.
+
 ## [0.2.4] - 2026-12-21
 
 ### Fixed

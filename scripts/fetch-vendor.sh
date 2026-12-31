@@ -45,7 +45,7 @@ check_latest_tag() {
 
   if version_lt "${pinned}" "${latest_version}"; then
     echo "WARNING: ThumbmarkJS v${latest_version} is available; this script is pinned to v${pinned}." >&2
-    echo "         Update THUMBMARK_VERSION and THUMBMARK_SHA256 in $0 and Dockerfile." >&2
+    echo "         Update THUMBMARK_VERSION and THUMBMARK_SHA256 in scripts/vendor.env and Dockerfile." >&2
   fi
 }
 

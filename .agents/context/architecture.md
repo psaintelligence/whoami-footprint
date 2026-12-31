@@ -136,7 +136,7 @@ After DOM ready, vanilla JS modules gather:
 
 - **Browser observables** — Client Hints, platform, language/languages, vendor, CPU/memory, screen geometry, pixel ratio, timezone, connection type, DNT, cookies.
 - **Privacy signals** — viewport/outer window, window position, touch points, PDF viewer, WebDriver flag, GPC, media devices, Permissions API states.
-- **Storage observables** — `localStorage`, `sessionStorage`, `indexedDB`, cookies, Cache API visit counters, and favicon ETag revalidation status.
+- **Storage observables** — `localStorage`, `sessionStorage`, `indexedDB`, cookies, Cache API visit counters, and `/api/probe/etag` ETag revalidation status.
 - **ThumbmarkJS fingerprint** — browser fingerprint hash plus detected OS/browser.
 
 Each module `POST`s its payload to `POST /api/receive`, which logs structured JSON to stdout and updates bounded JSON state under `STATE_DIR`.
@@ -148,7 +148,7 @@ Fills skeleton placeholders:
 - **IP intel** — `GET /api/intel` validates the client IP is globally routable, queries `ipinfo.io` asynchronously with `Authorization: Bearer`, and caches successful results for 24 hours.
 - **Login detection (XS-Leak)** — temporary hidden `<img>` probes point to auth-gated URLs with a redirect/continue parameter to a favicon and are removed from the DOM on `onload`/`onerror`/timeout. Active session → redirect to image → `onload`. No session → HTML login page/404 → `onerror`.
 
-Probed platforms (16): Google, Microsoft, Facebook, Twitter/X, Telegram, Slack, Zoom, GitHub, Amazon, Reddit, Dropbox, LinkedIn, Instagram, Pinterest, Spotify, PayPal.
+Probed platforms (7 live targets in `app/lib/xsleak_targets.py`): Microsoft, Amazon, Reddit, Instagram, Pinterest, Spotify, Telegram.
 
 ---
 

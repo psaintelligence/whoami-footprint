@@ -110,7 +110,7 @@ After page load, vanilla JS gathers:
 These checks take time and populate skeleton placeholders:
 
 * **Deep IP Intel** — frontend calls `/api/intel`; FastAPI queries ipinfo.io asynchronously (24h cache) for VPN/Tor/Proxy/ASN data.
-* **Login Detection (XS-Leaks)** — temporary hidden `<img>` tags load auth-gated URLs with a redirect-to-favicon parameter and clean up after settling. Active session → redirect to image → `onload`. No session → login page/404 → `onerror`. Platforms (16): Google, Microsoft, Facebook, Twitter/X, Telegram, Slack, Zoom, GitHub, Amazon, Reddit, Dropbox, LinkedIn, Instagram, Pinterest, Spotify, PayPal.
+* **Login Detection (XS-Leaks)** — temporary hidden `<img>` tags load auth-gated URLs with a redirect-to-favicon parameter and clean up after settling. Active session → redirect to image → `onload`. No session → login page/404 → `onerror`. Platforms (7 live targets in `app/lib/xsleak_targets.py`): Microsoft, Amazon, Reddit, Instagram, Pinterest, Spotify, Telegram.
 
 ### 4. Backend Architecture & API Routes
 
@@ -120,6 +120,9 @@ These checks take time and populate skeleton placeholders:
 2. `GET /api/me` — returns Phase 1 data as JSON.
 3. `GET /api/intel` — triggers ipinfo.io lookup (cached, optional token).
 4. `POST /api/receive` — accepts client-side observables, writes structured JSON logs, and updates bounded JSON state under `STATE_DIR`.
+5. `GET /api/probe/etag` — dedicated ETag cache-revalidation probe for storage observables.
+6. `GET /healthz` — lightweight liveness/readiness health check.
+7. `GET /favicon.ico` — serves the application favicon.
 
 **Logging Standard:**
 All FastAPI logs and `/api/receive` use `python-json-logger`. Logs include `timestamp`, `level`, `client_ip`, `ja3_hash`, and the message/payload.

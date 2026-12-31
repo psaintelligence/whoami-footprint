@@ -206,28 +206,11 @@ async def intel(request: Request) -> dict[str, Any]:
 
             IPINFO_CACHE[normalized_ip] = result
         except httpx.HTTPStatusError as exc:
-            if exc.response.status_code == 429:
-                try:
-                    data = exc.response.json()
-                    error_info = data.get("error", {})
-                    title = (
-                        error_info.get("title", "Rate limit hit") if isinstance(error_info, dict) else "Rate limit hit"
-                    )
-                    msg = (
-                        error_info.get("message", "Sign up at ipinfo.io")
-                        if isinstance(error_info, dict)
-                        else "Rate limit exceeded"
-                    )
-                    result["error"] = f"IPinfo API Rate Limit: {title} - {msg}"
-                except Exception:
-                    result["error"] = "IPinfo API Rate Limit (429)"
-                logger.warning("ipinfo_rate_limit", extra={"ip": normalized_ip, "error": result["error"]})
-            else:
-                logger.warning(
-                    "ipinfo_http_error",
-                    extra={"ip": normalized_ip, "status_code": exc.response.status_code, "error": str(exc)},
-                )
-                result["error"] = f"IPinfo upstream error (HTTP {exc.response.status_code})"
+            logger.warning(
+                "ipinfo_http_error",
+                extra={"ip": normalized_ip, "status_code": exc.response.status_code, "error": str(exc)},
+            )
+            result["error"] = f"IPinfo upstream error (HTTP {exc.response.status_code})"
         except Exception as exc:
             logger.warning("ipinfo_request_failed", extra={"ip": normalized_ip, "error": str(exc)})
             result["error"] = "IPinfo lookup failed"

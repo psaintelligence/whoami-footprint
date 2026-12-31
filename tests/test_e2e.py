@@ -91,7 +91,7 @@ def test_e2e_dashboard_batching_and_export(live_server: tuple[str, Path]) -> Non
             ),
         )
 
-        # Abort external HTTPS probes so all 16 login targets resolve deterministically offline
+        # Abort external HTTPS probes so all 7 XS-Leak targets resolve deterministically offline
         page.route("https://**/*", lambda route: route.abort())
 
         page.goto(base_url, wait_until="domcontentloaded")

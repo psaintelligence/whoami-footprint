@@ -19,8 +19,3 @@ def init_rate_limiter(app: FastAPI) -> None:
     """Initialize rate limiting for the FastAPI application."""
     app.state.limiter = limiter
     app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)  # type: ignore[arg-type]
-
-
-def get_rate_limiter() -> Limiter:
-    """Return the rate limiter instance for dependency injection."""
-    return limiter

@@ -137,16 +137,6 @@ def _append_capped_json_sync(path: Path, item: Any, max_items: int) -> None:
         _write_json_sync(path, items)
 
 
-async def read_json(path: Path) -> Any:
-    """Read a JSON file asynchronously in a separate thread."""
-    return await asyncio.to_thread(_read_json_sync, path)
-
-
-async def write_json(path: Path, data: Any) -> None:
-    """Write a JSON file atomically and asynchronously in a separate thread."""
-    await asyncio.to_thread(_write_json_sync, path, data)
-
-
 def get_cookie_dir(hl: HLID) -> Path:
     """Calculate the partitioned directory for a given HLID."""
     hlid_year = f"{hl.datetime.year:04d}"

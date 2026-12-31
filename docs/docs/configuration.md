@@ -33,6 +33,10 @@ TRUSTED_PROXIES=127.0.0.0/8,::1/128,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,fc00
 
 # Cookie Secure flag policy: auto (default), true, or false
 COOKIE_SECURE=auto
+
+# Partitioned JSON state persistence (set STATE_ENABLED=false for stateless mode)
+STATE_ENABLED=true
+STATE_RETENTION_DAYS=30
 ```
 
 Additional runtime paths (pre-configured in `docker-compose.yml`):
