@@ -89,7 +89,7 @@ PY
   docker stop "${cid}" >/dev/null 2>&1 || true
 }
 
-# Mode 1: Bare read-only container with only /tmp writable (must fall back to /tmp/whoami-startpage-data)
+# Mode 1: Bare read-only container with only /tmp writable (must fall back to /tmp/whoami-footprint-data)
 run_smoke_case "bare read-only (/tmp fallback)"
 
 # Mode 2: Hardened container with explicit writable /data/state mount

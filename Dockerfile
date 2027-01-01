@@ -2,10 +2,10 @@
 
 FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
 
-LABEL org.opencontainers.image.title="whoami-startpage" \
+LABEL org.opencontainers.image.title="whoami-footprint" \
       org.opencontainers.image.description="Session health check — see what the internet sees about you" \
-      org.opencontainers.image.url="https://github.com/psaintelligence/whoami-startpage" \
-      org.opencontainers.image.source="https://github.com/psaintelligence/whoami-startpage" \
+      org.opencontainers.image.url="https://github.com/psaintelligence/whoami-footprint" \
+      org.opencontainers.image.source="https://github.com/psaintelligence/whoami-footprint" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.authors="Nicholas de Jong <ndejong@psaintelligence.com>"
 

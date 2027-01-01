@@ -1,16 +1,16 @@
 [project]
-site_name = "PSA Intelligence Whoami Startpage"
-site_url = "https://psaintelligence.github.io/whoami-startpage/"
+site_name = "PSA Intelligence Whoami Footprint"
+site_url = "https://psaintelligence.github.io/whoami-footprint/"
 site_author = "PSA Intelligence Pte Ltd"
 site_description = "Lightweight session health check tool showing what the internet sees about your browser and connection"
-repo_url = "https://github.com/psaintelligence/whoami-startpage"
-repo_name = "psaintelligence/whoami-startpage"
+repo_url = "https://github.com/psaintelligence/whoami-footprint"
+repo_name = "psaintelligence/whoami-footprint"
 copyright = "Copyright &copy; 2026 PSA Intelligence Pte Ltd"
 docs_dir = "docs"
 extra_css = ["assets/css/extra.css"]
 
 nav = [
-  { "Whoami Startpage" = [
+  { "Whoami Footprint" = [
     { "Home" = "index.md" },
     { "Architecture" = "architecture.md" },
     { "Configuration" = "configuration.md" },
@@ -45,7 +45,7 @@ accent = "teal"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
-link = "https://github.com/psaintelligence/whoami-startpage"
+link = "https://github.com/psaintelligence/whoami-footprint"
 
 [[project.extra.social]]
 icon = "octicons/browser-16"
@@ -97,3 +97,16 @@ alternate_style = true
 
 [project.markdown_extensions."pymdownx.tasklist"]
 custom_checkbox = true
+
+[project.plugins.llmstxt]
+full_output = "llms-full.txt"
+markdown_description = "Lightweight FastAPI session health check tool showing what the internet sees about your browser and connection, maintained by PSA Intelligence Pte Ltd."
+
+[project.plugins.llmstxt.sections]
+"Overview" = ["index.md"]
+"Documentation" = [
+    "architecture.md",
+    "configuration.md",
+    "development.md",
+]
+"License" = ["license.md"]

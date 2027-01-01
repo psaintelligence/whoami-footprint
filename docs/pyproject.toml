@@ -1,10 +1,10 @@
 [project]
-name = "whoami-startpage-docs"
-version = "0.2.5"
-description = "Whoami Startpage Documentation"
+name = "whoami-footprint-docs"
+version = "0.3.0"
+description = "Whoami Footprint Documentation"
 requires-python = ">=3.12, <4"
 dependencies = [
-    "zensical>=0.1.5",
+    "zensical>=0.1.6",
 ]
 
 [tool.uv]

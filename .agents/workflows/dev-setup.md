@@ -1,12 +1,12 @@
 ---
-description: How to set up the development environment for the whoami-startpage project.
+description: How to set up the development environment for the whoami-footprint project.
 ---
 
 # Dev Environment Setup
 
 ## Why This Matters
 
-`whoami-startpage` uses `uv` for dependency management. The project **must not** create a repository-local `.venv`; environment variables redirect uv to a shared venv and cache. All uv commands should be run through the project's wrapper script.
+`whoami-footprint` uses `uv` for dependency management. The project **must not** create a repository-local `.venv`; environment variables redirect uv to a shared venv and cache. All uv commands should be run through the project's wrapper script.
 
 ## One-Time Dev Setup
 

@@ -1766,7 +1766,7 @@ wheels = [
 ]
 
 [[package]]
-name = "whoami-startpage"
+name = "whoami-footprint"
 source = { editable = "." }
 dependencies = [
     { name = "cachetools" },

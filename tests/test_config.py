@@ -128,7 +128,7 @@ def test_resolve_default_state_dir_falls_back_to_tmp() -> None:
     """When all candidates report unwritable, fallback returns the last (/tmp) candidate."""
     c1 = Path("/data/state")
     c2 = Path("/app/data")
-    c3 = Path("/tmp/whoami-startpage-data")
+    c3 = Path("/tmp/whoami-footprint-data")
     with patch("app.lib.config._is_writable_path", return_value=False):
         assert app.lib.config.resolve_default_state_dir((c1, c2, c3)) == c3
 

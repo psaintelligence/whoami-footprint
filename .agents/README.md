@@ -1,7 +1,7 @@
 
 # `.agents/` — Agent Configuration
 
-This directory governs agent behaviour for the `whoami-startpage` project. It contains four subdirectories:
+This directory governs agent behaviour for the `whoami-footprint` project. It contains four subdirectories:
 
 | Path | Purpose |
 |---|---|
@@ -19,7 +19,7 @@ Rules are non-negotiable. Read and obey at all times.
 | Rule | File | Summary |
 |---|---|---|
 | `_dev/` off-limits | [`dev-directory.md`](./rules/dev-directory.md) | Never read, write, or reference `_dev/`. Treat as invisible. |
-| No local `.venv` | [`environment.md`](./rules/environment.md) | venv at `${HOME}/.local/venvs/whoami-startpage`, cache at `/tmp/.uv-cache-whoami-startpage`, `UV_LINK_MODE=copy`. Use `scripts/uv-exec` wrapper. |
+| No local `.venv` | [`environment.md`](./rules/environment.md) | venv at `${HOME}/.local/venvs/whoami-footprint`, cache at `/tmp/.uv-cache-whoami-footprint`, `UV_LINK_MODE=copy`. Use `scripts/uv-exec` wrapper. |
 | Package age ≥ 14 days | [`package-age.md`](./rules/package-age.md) | Never install packages <14 days old. `[tool.uv] exclude-newer = "14 days ago"` enforced in `pyproject.toml`. |
 | Python 3.13 annotations | [`python313-conventions.md`](./rules/python313-conventions.md) | Native `X \| None`, `list[X]`, `dict[K, V]`. No `Optional`/`Union`/`List`/`Dict`. No `from __future__ import annotations`. Ruff `UP` rules enforced. |
 

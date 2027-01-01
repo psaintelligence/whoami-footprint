@@ -1,14 +1,14 @@
-# Whoami Startpage
+# Whoami Footprint
 
-[![Checks](https://github.com/psaintelligence/whoami-startpage/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/psaintelligence/whoami-startpage/actions/workflows/checks.yml)
-[![Docs](https://github.com/psaintelligence/whoami-startpage/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/psaintelligence/whoami-startpage/actions/workflows/docs.yml)
+[![Checks](https://github.com/psaintelligence/whoami-footprint/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/psaintelligence/whoami-footprint/actions/workflows/checks.yml)
+[![Docs](https://github.com/psaintelligence/whoami-footprint/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/psaintelligence/whoami-footprint/actions/workflows/docs.yml)
 ![Python](https://img.shields.io/badge/python-%3E%3D3.13-blue)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](https://github.com/psaintelligence/whoami-startpage/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](https://github.com/psaintelligence/whoami-footprint/blob/main/LICENSE)
 
 Authored and maintained by **[PSA Intelligence Pte Ltd](https://www.psaintelligence.com)**.
 
 !!! note "Early Development"
-    `whoami-startpage` is in active early development (pre-1.0); breaking changes may occur between minor releases.
+    `whoami-footprint` is in active early development (pre-1.0); breaking changes may occur between minor releases.
 
 A lightweight session health check tool. Open it in your browser before you start browsing and see what the internet sees about you — your IP address, geolocation, ISP, TLS fingerprint, HTTP headers, browser properties, storage counters, and whether any major platforms detect you as logged in.
 

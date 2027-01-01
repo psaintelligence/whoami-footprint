@@ -34,7 +34,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         close_readers()
 
 
-app = FastAPI(title="whoami-startpage", version=__version__, lifespan=lifespan)
+app = FastAPI(title="whoami-footprint", version=__version__, lifespan=lifespan)
 
 # Rate limiting
 init_rate_limiter(app)

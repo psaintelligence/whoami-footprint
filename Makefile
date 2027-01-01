@@ -2,8 +2,8 @@
 
 UV_RUN := ./scripts/uv-exec
 
-DOCS_VENV := $(HOME)/.local/venvs/whoami-startpage-docs
-DOCS_CACHE := /tmp/.uv-cache-whoami-startpage-docs
+DOCS_VENV := $(HOME)/.local/venvs/whoami-footprint-docs
+DOCS_CACHE := /tmp/.uv-cache-whoami-footprint-docs
 DOCS_UV := UV_PROJECT_ENVIRONMENT=$(DOCS_VENV) UV_CACHE_DIR=$(DOCS_CACHE) UV_LINK_MODE=copy uv
 
 .PHONY: help dev-setup vendor sync lint format lint-fix typecheck run test test-cov test-e2e docker-test favicons clean docs-sync docs-build docs-serve
@@ -67,8 +67,8 @@ test-e2e:
 	@$(UV_RUN) run --group dev --group e2e pytest tests/test_e2e.py -m e2e -v
 
 docker-test:
-	@docker build -t whoami-startpage:test .
-	@TEST_IMAGE=whoami-startpage:test ./docker/test.sh
+	@docker build -t whoami-footprint:test .
+	@TEST_IMAGE=whoami-footprint:test ./docker/test.sh
 
 favicons:
 	@python3 scripts/update-favicons.py

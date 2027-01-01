@@ -16,7 +16,7 @@ def test_index_page_loads(client: TestClient) -> None:
     assert "text/html" in resp.headers.get("content-type", "")
 
     html = resp.text
-    assert "whoami-startpage" in html
+    assert "whoami-footprint" in html
     assert "svg" in html.lower()
 
     set_cookie = resp.headers.get("set-cookie", "")
@@ -245,7 +245,7 @@ def test_xsleak_registry_drives_csp_and_html(client: TestClient) -> None:
         'rel="noopener noreferrer nofollow external" referrerpolicy="no-referrer"'
     ) in html
     assert (
-        'href="https://github.com/psaintelligence/whoami-startpage" target="_blank" '
+        'href="https://github.com/psaintelligence/whoami-footprint" target="_blank" '
         'rel="noopener noreferrer nofollow external" referrerpolicy="no-referrer"'
     ) in html
 

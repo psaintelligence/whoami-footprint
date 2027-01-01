@@ -42,7 +42,7 @@ STATE_RETENTION_DAYS=30
 Additional runtime paths (pre-configured in `docker-compose.yml`):
 
 - `MMDB_DIR` (default `/data/maxmind`): read-only directory containing `GeoLite2-City.mmdb` and `GeoLite2-ASN.mmdb`. This is separate from `STATE_DIR`; `app` only reads and hot-reloads `.mmdb` files from `MMDB_DIR` and does **not** download them itself.
-- `STATE_DIR` (default: first writable of `/data/state`, `./data`, or `/tmp/whoami-startpage-data`): directory for partitioned JSON persistence. The container runs as non-root `appuser` (**UID `1000`, GID `1000`**), so mounted state directories must be writable by `1000:1000`. Unwritable paths log a warning (`state_write_failed`) and degrade gracefully instead of returning HTTP 500.
+- `STATE_DIR` (default: first writable of `/data/state`, `./data`, or `/tmp/whoami-footprint-data`): directory for partitioned JSON persistence. The container runs as non-root `appuser` (**UID `1000`, GID `1000`**), so mounted state directories must be writable by `1000:1000`. Unwritable paths log a warning (`state_write_failed`) and degrade gracefully instead of returning HTTP 500.
 - `STATE_ENABLED` (default `true`): set `false` for strict zero-persistence stateless mode.
 - `STATE_RETENTION_DAYS` (default `30`): deletes partitioned JSON files older than N days on startup (`0` disables pruning; `app_state.json` is never pruned).
 
@@ -50,7 +50,7 @@ Additional runtime paths (pre-configured in `docker-compose.yml`):
 
 A complete deployment runs **two services** sharing a Docker named volume (`maxmind_data`):
 
-1. **`app`** (`ghcr.io/psaintelligence/whoami-startpage`) — serves the web UI and API, writes JSON state to `STATE_DIR` (`/data/state`), and mounts `maxmind_data` **read-only** at `MMDB_DIR` (`/data/maxmind`). It does **not** read `MAXMIND_ACCOUNT_ID` / `MAXMIND_LICENSE_KEY` or download MaxMind databases itself.
+1. **`app`** (`ghcr.io/psaintelligence/whoami-footprint`) — serves the web UI and API, writes JSON state to `STATE_DIR` (`/data/state`), and mounts `maxmind_data` **read-only** at `MMDB_DIR` (`/data/maxmind`). It does **not** read `MAXMIND_ACCOUNT_ID` / `MAXMIND_LICENSE_KEY` or download MaxMind databases itself.
 2. **`maxmind_data_update`** (`maxmindinc/geoipupdate`) — uses `MAXMIND_ACCOUNT_ID` and `MAXMIND_LICENSE_KEY` to download `GeoLite2-City.mmdb`, `GeoLite2-Country.mmdb`, and `GeoLite2-ASN.mmdb` into the `maxmind_data` volume and refreshes them every 72 hours. The `app` container automatically detects updated `.mmdb` files and reloads its readers.
 
 ### Example `docker-compose.yml`
@@ -63,7 +63,7 @@ volumes:
 
 services:
   app:
-    image: ghcr.io/psaintelligence/whoami-startpage:latest
+    image: ghcr.io/psaintelligence/whoami-footprint:latest
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -126,7 +126,7 @@ The `app` container runs as non-root user **`appuser` (UID `1000`, GID `1000`)**
 - **Host bind mount (`./data:/data/state`):** Pre-create and chown the host directory to `1000:1000` (`mkdir -p ./data && chown 1000:1000 ./data`). If Docker auto-creates a missing bind-mount directory on the host, it creates it as `root:root`, which `appuser` cannot write to.
 - **Docker named volume (`state_data:/data/state`):** Docker initializes empty named volumes with the image's `/data/state` ownership (`1000:1000`) automatically — no `chown` required.
 - **Custom host UID/GID:** Set `user: "<uid>:<gid>"` in `docker-compose.yml` (or `docker run --user <uid>:<gid>`) to match the owner of your host bind-mount directory.
-- **No persistent volume / strict stateless mode:** If `/data/state` is not mounted or is on a read-only filesystem, `STATE_DIR` automatically falls back to `/tmp/whoami-startpage-data` (ephemeral across restarts). To disable state writes entirely, set `STATE_ENABLED=false`.
+- **No persistent volume / strict stateless mode:** If `/data/state` is not mounted or is on a read-only filesystem, `STATE_DIR` automatically falls back to `/tmp/whoami-footprint-data` (ephemeral across restarts). To disable state writes entirely, set `STATE_ENABLED=false`.
 
 The app binds to `http://127.0.0.1:8000` and emits structured JSON logs to stdout:
 

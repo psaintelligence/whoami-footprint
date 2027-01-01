@@ -4,7 +4,7 @@ description: Guidelines for running uv commands to prevent creating local .venv 
 
 # uv Command Guidelines
 
-When running `uv` commands (like `uv run pytest`, `uv run ruff`, etc.), you **MUST** set environment variables that redirect the virtual environment to `${HOME}/.local/venvs/whoami-startpage` and the cache directory to `/tmp`. This keeps the repository free of a local `.venv`.
+When running `uv` commands (like `uv run pytest`, `uv run ruff`, etc.), you **MUST** set environment variables that redirect the virtual environment to `${HOME}/.local/venvs/whoami-footprint` and the cache directory to `/tmp`. This keeps the repository free of a local `.venv`.
 
 ## 1. Recommended Method: Use the Wrapper Script
 
@@ -43,8 +43,8 @@ The Makefile already uses the wrapper, so `make test`, `make sync`, and `make ru
 If you must run `uv` directly, use this exact multiline pattern:
 
 ```bash
-UV_PROJECT_ENVIRONMENT=${HOME}/.local/venvs/whoami-startpage \
-UV_CACHE_DIR=/tmp/.uv-cache-whoami-startpage \
+UV_PROJECT_ENVIRONMENT=${HOME}/.local/venvs/whoami-footprint \
+UV_CACHE_DIR=/tmp/.uv-cache-whoami-footprint \
 UV_LINK_MODE=copy \
 uv <command>
 ```
@@ -52,15 +52,15 @@ uv <command>
 **Examples:**
 
 ```bash
-UV_PROJECT_ENVIRONMENT=${HOME}/.local/venvs/whoami-startpage \
-UV_CACHE_DIR=/tmp/.uv-cache-whoami-startpage \
+UV_PROJECT_ENVIRONMENT=${HOME}/.local/venvs/whoami-footprint \
+UV_CACHE_DIR=/tmp/.uv-cache-whoami-footprint \
 UV_LINK_MODE=copy \
 uv run pytest tests/ -v
 ```
 
 ```bash
-UV_PROJECT_ENVIRONMENT=${HOME}/.local/venvs/whoami-startpage \
-UV_CACHE_DIR=/tmp/.uv-cache-whoami-startpage \
+UV_PROJECT_ENVIRONMENT=${HOME}/.local/venvs/whoami-footprint \
+UV_CACHE_DIR=/tmp/.uv-cache-whoami-footprint \
 UV_LINK_MODE=copy \
 uv sync --group dev
 ```
@@ -69,12 +69,12 @@ uv sync --group dev
 
 | Variable | Value | Why |
 |---|---|---|
-| `UV_PROJECT_ENVIRONMENT` | `${HOME}/.local/venvs/whoami-startpage` | Shared project venv outside the repo. |
-| `UV_CACHE_DIR` | `/tmp/.uv-cache-whoami-startpage` | Isolated uv cache in `/tmp`. |
+| `UV_PROJECT_ENVIRONMENT` | `${HOME}/.local/venvs/whoami-footprint` | Shared project venv outside the repo. |
+| `UV_CACHE_DIR` | `/tmp/.uv-cache-whoami-footprint` | Isolated uv cache in `/tmp`. |
 | `UV_LINK_MODE` | `copy` | Avoids symlink issues across mounts/network file systems. |
 
 ## Common Mistakes
 
 - **Running `uv` without the wrapper or env prefix.** This creates `.venv/` in the repository and ignores the project's required cache/link settings.
-- **Using `--extra test` instead of `--group dev`.** `whoami-startpage` defines dev/test dependencies under PEP 735 `[dependency-groups] dev`.
+- **Using `--extra test` instead of `--group dev`.** `whoami-footprint` defines dev/test dependencies under PEP 735 `[dependency-groups] dev`.
 - **Forgetting `--group dev`.** Without it, `pytest`, `pytest-asyncio`, `ruff`, and `basedpyright` will not be installed.

@@ -1,6 +1,6 @@
 # architecture.md
 
-Guidance for AI coding agents working in the `whoami-startpage` repository.
+Guidance for AI coding agents working in the `whoami-footprint` repository.
 
 ---
 
@@ -18,7 +18,7 @@ When documentation conflicts, rules > context > workflows > project README.
 
 ## Project Overview
 
-`whoami-startpage` is a **single-page "session health check" start page**.
+`whoami-footprint` is a **single-page "session health check" start page**.
 It shows the user what the internet can observe about their browser session:
 IP address, HTTP/TLS fingerprint data, GeoIP/ASN, browser observables, storage counters,
 and client-side login-status inferences (XS-Leak demo).
@@ -40,7 +40,7 @@ Key properties:
    - External IP intel (`ipinfo.io`) and JSON file writes (`asyncio.to_thread`) are async.
 3. **Defense in depth for the *tool*, not against it.** Security headers allow the demo behavior (external images from probed login domains, framing, referrer leakage) while blocking XSS, inline style injection, proxy header spoofing, path traversal, and body-size DoS.
 4. **Python 3.13 modern syntax.** Native unions (`X | None`), built-in generics (`list[X]`, `dict[K, V]`), no `from __future__ import annotations`.
-5. **No local `.venv`.** Virtual environment lives at `${HOME}/.local/venvs/whoami-startpage`; uv cache at `/tmp/.uv-cache-whoami-startpage`.
+5. **No local `.venv`.** Virtual environment lives at `${HOME}/.local/venvs/whoami-footprint`; uv cache at `/tmp/.uv-cache-whoami-footprint`.
 
 ---
 
@@ -75,7 +75,7 @@ Key properties:
 ## Repository Structure
 
 ```text
-whoami-startpage/
+whoami-footprint/
 ├── app/
 │   ├── __init__.py
 │   ├── main.py                 # FastAPI app, lifespan (startup health + GeoIP cleanup), middleware, routers

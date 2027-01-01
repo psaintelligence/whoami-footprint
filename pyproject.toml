@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "whoami-startpage"
+name = "whoami-footprint"
 dynamic = ["version"]
 description = "Session health check — see what the internet sees about you"
 readme = "README.md"
@@ -24,10 +24,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/psaintelligence/whoami-startpage"
-Repository = "https://github.com/psaintelligence/whoami-startpage"
-Documentation = "https://psaintelligence.github.io/whoami-startpage/"
-"Bug Tracker" = "https://github.com/psaintelligence/whoami-startpage/issues"
+Homepage = "https://github.com/psaintelligence/whoami-footprint"
+Repository = "https://github.com/psaintelligence/whoami-footprint"
+Documentation = "https://psaintelligence.github.io/whoami-footprint/"
+"Bug Tracker" = "https://github.com/psaintelligence/whoami-footprint/issues"
 
 [dependency-groups]
 dev = [

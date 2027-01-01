@@ -2,7 +2,7 @@
 app/static/js/thumbmark.umd.js
 
 # Virtual environments — should NEVER be in the project root.
-# UV_PROJECT_ENVIRONMENT in .envrc points to ~/.local/venvs/whoami-startpage
+# UV_PROJECT_ENVIRONMENT in .envrc points to ~/.local/venvs/whoami-footprint
 .venv/
 venv/
 env/

@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  UV_PROJECT_ENVIRONMENT: /home/runner/.local/venvs/whoami-startpage
-  UV_CACHE_DIR: /tmp/.uv-cache-whoami-startpage
+  UV_PROJECT_ENVIRONMENT: /home/runner/.local/venvs/whoami-footprint
+  UV_CACHE_DIR: /tmp/.uv-cache-whoami-footprint
   UV_LINK_MODE: copy
 
 jobs:

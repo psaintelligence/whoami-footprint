@@ -18,7 +18,7 @@ IPINFO_TOKEN: str = os.getenv("IPINFO_TOKEN", "")
 
 
 # State directory for visitor persistence.
-# Probe /data/state -> <repo>/data -> /tmp/whoami-startpage-data so read-only
+# Probe /data/state -> <repo>/data -> /tmp/whoami-footprint-data so read-only
 # containers without volume mounts still start and serve requests cleanly.
 def _is_writable_path(path: Path) -> bool:
     """Return True if path (or its nearest existing ancestor) is a writable directory."""
@@ -41,7 +41,7 @@ def _is_writable_path(path: Path) -> bool:
 
 def resolve_default_state_dir(candidates: tuple[Path, ...] | None = None) -> Path:
     """Select the first writable default state directory, falling back to /tmp."""
-    fallback = Path(tempfile.gettempdir()) / "whoami-startpage-data"
+    fallback = Path(tempfile.gettempdir()) / "whoami-footprint-data"
     search = candidates or (
         Path("/data/state"),
         Path(__file__).resolve().parent.parent.parent / "data",

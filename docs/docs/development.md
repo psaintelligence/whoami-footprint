@@ -1,6 +1,6 @@
 # Development
 
-`whoami-startpage` uses [`uv`](https://docs.astral.sh/uv/) with isolated virtual environments kept strictly outside the repository (`~/.local/venvs/whoami-startpage` and `~/.local/venvs/whoami-startpage-docs`).
+`whoami-footprint` uses [`uv`](https://docs.astral.sh/uv/) with isolated virtual environments kept strictly outside the repository (`~/.local/venvs/whoami-footprint` and `~/.local/venvs/whoami-footprint-docs`).
 
 ## Quick Setup
 

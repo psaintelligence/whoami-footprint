@@ -1,6 +1,6 @@
 # Architecture Decisions
 
-Decisions made about the `whoami-startpage` codebase, with context and rationale.
+Decisions made about the `whoami-footprint` codebase, with context and rationale.
 Format: lightweight ADR — Status / Context / Decision / Consequences.
 
 ---
@@ -28,8 +28,8 @@ Format: lightweight ADR — Status / Context / Decision / Consequences.
 **Context:** A repository-local `.venv` can be accidentally committed, breaks reproducibility across environments, and pollutes `git status`.
 
 **Decision:**
-- Virtual environment lives at `${HOME}/.local/venvs/whoami-startpage`.
-- uv cache lives at `/tmp/.uv-cache-whoami-startpage`.
+- Virtual environment lives at `${HOME}/.local/venvs/whoami-footprint`.
+- uv cache lives at `/tmp/.uv-cache-whoami-footprint`.
 - `UV_LINK_MODE=copy` avoids symlinks that break across mount/network file systems.
 - All uv invocations go through `scripts/uv-exec`, which exports these variables.
 

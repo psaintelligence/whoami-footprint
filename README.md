@@ -1,11 +1,11 @@
-# Whoami Startpage
+# Whoami Footprint
 
-[![Checks](https://github.com/psaintelligence/whoami-startpage/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/psaintelligence/whoami-startpage/actions/workflows/checks.yml)
-[![Docs](https://github.com/psaintelligence/whoami-startpage/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/psaintelligence/whoami-startpage/actions/workflows/docs.yml)
+[![Checks](https://github.com/psaintelligence/whoami-footprint/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/psaintelligence/whoami-footprint/actions/workflows/checks.yml)
+[![Docs](https://github.com/psaintelligence/whoami-footprint/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/psaintelligence/whoami-footprint/actions/workflows/docs.yml)
 ![Python](https://img.shields.io/badge/python-%3E%3D3.13-blue)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](https://github.com/psaintelligence/whoami-startpage/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](https://github.com/psaintelligence/whoami-footprint/blob/main/LICENSE)
 
-Authored and maintained by **[PSA Intelligence Pte Ltd](https://www.psaintelligence.com)** — full documentation at **[psaintelligence.github.io/whoami-startpage](https://psaintelligence.github.io/whoami-startpage/)** *(early development, pre-1.0)*.
+Authored and maintained by **[PSA Intelligence Pte Ltd](https://www.psaintelligence.com)** — full documentation at **[psaintelligence.github.io/whoami-footprint](https://psaintelligence.github.io/whoami-footprint/)** *(early development, pre-1.0)*.
 
 A lightweight session health check tool. Open it in your browser before you start browsing and see what the internet sees about you — your IP address, geolocation, ISP, TLS fingerprint, HTTP headers, browser properties, storage counters, and whether any major platforms detect you as logged in.
 
@@ -89,7 +89,7 @@ cp .env.example .env
 | `MAXMIND_ACCOUNT_ID` | *(unset)* | MaxMind account ID for the `maxmind_data_update` sidecar (`geoipupdate`) — **not** read by `app` |
 | `MAXMIND_LICENSE_KEY` | *(unset)* | MaxMind license key for the `maxmind_data_update` sidecar (`geoipupdate`) — **not** read by `app` |
 | `MMDB_DIR` | `/data/maxmind` | Read-only directory where `app` reads `GeoLite2-City.mmdb` and `GeoLite2-ASN.mmdb` (separate from `STATE_DIR`) |
-| `STATE_DIR` | `/data/state` → `./data` → `/tmp/whoami-startpage-data` | First writable directory for partitioned JSON state (container runs as `appuser` `1000:1000`); unwritable paths log a warning instead of crashing requests |
+| `STATE_DIR` | `/data/state` → `./data` → `/tmp/whoami-footprint-data` | First writable directory for partitioned JSON state (container runs as `appuser` `1000:1000`); unwritable paths log a warning instead of crashing requests |
 | `STATE_ENABLED` | `true` | Enable/disable persistent JSON state writes (set `false` for strict stateless mode) |
 | `STATE_RETENTION_DAYS` | `30` | Prune partitioned JSON state files older than N days on startup (`0` disables pruning) |
 | `IPINFO_TOKEN` | `""` | Optional IPinfo.io API token (sent via `Authorization: Bearer`) |
@@ -104,7 +104,7 @@ cp .env.example .env
 
 The full deployment uses **two containers** sharing a named volume (`maxmind_data`):
 
-1. **`app`** (`ghcr.io/psaintelligence/whoami-startpage`) — serves the web UI/API, persists JSON state to `STATE_DIR` (`/data/state`), and **only reads** `.mmdb` files from `MMDB_DIR` (`/data/maxmind:ro`). It does **not** download MaxMind databases or read `MAXMIND_ACCOUNT_ID` / `MAXMIND_LICENSE_KEY`.
+1. **`app`** (`ghcr.io/psaintelligence/whoami-footprint`) — serves the web UI/API, persists JSON state to `STATE_DIR` (`/data/state`), and **only reads** `.mmdb` files from `MMDB_DIR` (`/data/maxmind:ro`). It does **not** download MaxMind databases or read `MAXMIND_ACCOUNT_ID` / `MAXMIND_LICENSE_KEY`.
 2. **`maxmind_data_update`** (`maxmindinc/geoipupdate`) — uses `MAXMIND_ACCOUNT_ID` and `MAXMIND_LICENSE_KEY` to download `GeoLite2-City.mmdb`, `GeoLite2-Country.mmdb`, and `GeoLite2-ASN.mmdb` into the `maxmind_data` volume every 72 hours. `app` detects updated files and hot-reloads them automatically.
 
 ### Example `docker-compose.yml` (Pre-Built GHCR Image)
@@ -115,7 +115,7 @@ volumes:
 
 services:
   app:
-    image: ghcr.io/psaintelligence/whoami-startpage:latest
+    image: ghcr.io/psaintelligence/whoami-footprint:latest
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -168,9 +168,9 @@ docker compose logs maxmind_data_update
 docker compose exec app ls -la /data/maxmind
 ```
 
-> **Container user & `STATE_DIR` ownership:** The `app` container runs as non-root user **`appuser` (UID `1000`, GID `1000`)**. If you bind-mount a host directory to `/data/state` (such as `./data:/data/state`), ensure it exists and is writable by `1000:1000` — otherwise Docker auto-creates it as `root:root` and writes will fail with a warning. Alternatively, use a Docker named volume (inherits `1000:1000` from the image automatically), override `user: "<uid>:<gid>"` to match your host owner, omit the mount to fall back to ephemeral `/tmp/whoami-startpage-data`, or set `STATE_ENABLED=false` for strict stateless mode.
+> **Container user & `STATE_DIR` ownership:** The `app` container runs as non-root user **`appuser` (UID `1000`, GID `1000`)**. If you bind-mount a host directory to `/data/state` (such as `./data:/data/state`), ensure it exists and is writable by `1000:1000` — otherwise Docker auto-creates it as `root:root` and writes will fail with a warning. Alternatively, use a Docker named volume (inherits `1000:1000` from the image automatically), override `user: "<uid>:<gid>"` to match your host owner, omit the mount to fall back to ephemeral `/tmp/whoami-footprint-data`, or set `STATE_ENABLED=false` for strict stateless mode.
 >
-> **Running `app` standalone (without the sidecar):** If you run only `ghcr.io/psaintelligence/whoami-startpage` without `maxmind_data_update`, mount your own `GeoLite2-City.mmdb` and `GeoLite2-ASN.mmdb` into `/data/maxmind:ro` — or omit them entirely (City/ASN/ISP fields degrade gracefully to `—`).
+> **Running `app` standalone (without the sidecar):** If you run only `ghcr.io/psaintelligence/whoami-footprint` without `maxmind_data_update`, mount your own `GeoLite2-City.mmdb` and `GeoLite2-ASN.mmdb` into `/data/maxmind:ro` — or omit them entirely (City/ASN/ISP fields degrade gracefully to `—`).
 
 ### API Quick-Start Examples
 
@@ -195,7 +195,7 @@ curl -s -X POST http://127.0.0.1:8000/api/receive \
 
 ### Production Reverse Proxy / Cloudflare Tunnel
 
-When exposing `whoami-startpage` behind Cloudflare Tunnel or another reverse proxy:
+When exposing `whoami-footprint` behind Cloudflare Tunnel or another reverse proxy:
 
 - Set `ALLOWED_HOSTS` to your exact hostname(s) (e.g. `ALLOWED_HOSTS=whoami.example.com`).
 - Restrict `TRUSTED_PROXIES` to the proxy's source IP/CIDR (e.g. `127.0.0.1/32` or the Docker network subnet).
@@ -206,7 +206,7 @@ When exposing `whoami-startpage` behind Cloudflare Tunnel or another reverse pro
 
 ## Development & Testing
 
-This project uses [`uv`](https://docs.astral.sh/uv/) with isolated virtual environments stored **strictly outside the repository** (`~/.local/venvs/whoami-startpage` and `~/.local/venvs/whoami-startpage-docs`). Never create a local `.venv/`.
+This project uses [`uv`](https://docs.astral.sh/uv/) with isolated virtual environments stored **strictly outside the repository** (`~/.local/venvs/whoami-footprint` and `~/.local/venvs/whoami-footprint-docs`). Never create a local `.venv/`.
 
 ```bash
 make dev-setup   # fetch & SHA-256 verify ThumbmarkJS + sync dev dependencies

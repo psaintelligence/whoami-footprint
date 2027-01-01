@@ -1,6 +1,6 @@
 # Architecture
 
-`whoami-startpage` is a FastAPI application designed to run alongside a MaxMind `maxmind_data_update` container behind a reverse proxy or Cloudflare tunnel.
+`whoami-footprint` is a FastAPI application designed to run alongside a MaxMind `maxmind_data_update` container behind a reverse proxy or Cloudflare tunnel.
 
 ## Request Flow
 
@@ -21,7 +21,7 @@ flowchart LR
 
 ## State Persistence
 
-Rather than a relational database, `whoami-startpage` persists bounded, atomically written JSON files under `STATE_DIR`:
+Rather than a relational database, `whoami-footprint` persists bounded, atomically written JSON files under `STATE_DIR`:
 
 - `cookie/<YYYY>/<MM>/<DD>/<hlid>/visits.json` (last 1,000 visit timestamps) and `fingerprints.json` (last 20 client observable payloads) for each HMAC-signed `wsp_uid` HLID cookie.
 - `ip/ipv4/...` and `ip/ipv6/...` (last 1,000 visits per validated IP address).
