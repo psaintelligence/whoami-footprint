@@ -5,8 +5,6 @@
 ![Python](https://img.shields.io/badge/python-%3E%3D3.13-blue)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](https://github.com/psaintelligence/whoami-footprint/blob/main/LICENSE)
 
-Authored and maintained by **[PSA Intelligence Pte Ltd](https://www.psaintelligence.com)**.
-
 !!! note "Early Development"
     `whoami-footprint` is in active early development (pre-1.0); breaking changes may occur between minor releases.
 

@@ -7,7 +7,7 @@ LABEL org.opencontainers.image.title="whoami-footprint" \
       org.opencontainers.image.url="https://github.com/psaintelligence/whoami-footprint" \
       org.opencontainers.image.source="https://github.com/psaintelligence/whoami-footprint" \
       org.opencontainers.image.licenses="Apache-2.0" \
-      org.opencontainers.image.authors="Nicholas de Jong <ndejong@psaintelligence.com>"
+      org.opencontainers.image.authors="PSA Intelligence Pte Ltd <contact@psaintelligence.com>"
 
 # Install pinned uv binary
 COPY --from=ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af /uv /uvx /bin/

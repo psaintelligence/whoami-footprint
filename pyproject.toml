@@ -9,7 +9,7 @@ description = "Session health check — see what the internet sees about you"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "Apache-2.0"
-authors = [{ name = "Nicholas de Jong", email = "ndejong@psaintelligence.com" }]
+authors = [{ name = "PSA Intelligence Pte Ltd", email = "contact@psaintelligence.com" }]
 dependencies = [
     "cachetools>=5.5.0",
     "fastapi>=0.115.12",

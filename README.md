@@ -5,9 +5,7 @@
 ![Python](https://img.shields.io/badge/python-%3E%3D3.13-blue)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](https://github.com/psaintelligence/whoami-footprint/blob/main/LICENSE)
 
-Authored and maintained by **[PSA Intelligence Pte Ltd](https://www.psaintelligence.com)** — full documentation at **[psaintelligence.github.io/whoami-footprint](https://psaintelligence.github.io/whoami-footprint/)** *(early development, pre-1.0)*.
-
-A lightweight session health check tool. Open it in your browser before you start browsing and see what the internet sees about you — your IP address, geolocation, ISP, TLS fingerprint, HTTP headers, browser properties, storage counters, and whether any major platforms detect you as logged in.
+A lightweight session health check tool *(early development, pre-1.0)* — [documentation](https://psaintelligence.github.io/whoami-footprint/). Open it in your browser before you start browsing and see what the internet sees about you — your IP address, geolocation, ISP, TLS fingerprint, HTTP headers, browser properties, storage counters, and whether any major platforms detect you as logged in.
 
 Designed to be clean and informative without the drama. Think of it as a medical chart, not a hacker terminal.
 
@@ -227,5 +225,5 @@ If you use [direnv](https://direnv.net/), `.envrc` sets `UV_PROJECT_ENVIRONMENT`
 
 ## Security & License
 
-- **Security:** Report security issues privately via the repository's security advisories or contact `ndejong@psaintelligence.com`.
-- **License:** Licensed under the [Apache License 2.0](LICENSE).
+- **Security:** Report security issues privately via the repository's security advisories or email `security@psaintelligence.com`.
+- **License:** [Apache License 2.0](LICENSE) — [PSA Intelligence Pte Ltd](https://www.psaintelligence.com).
