@@ -2,7 +2,7 @@
 site_name = "PSA Intelligence Whoami Footprint"
 site_url = "https://psaintelligence.github.io/whoami-footprint/"
 site_author = "PSA Intelligence Pte Ltd"
-site_description = "Lightweight session health check tool showing what the internet sees about your browser and connection"
+site_description = "Session health-check web app reporting IP, geolocation, TLS fingerprint, browser observables, and leak signals."
 repo_url = "https://github.com/psaintelligence/whoami-footprint"
 repo_name = "psaintelligence/whoami-footprint"
 copyright = "Copyright &copy; 2026 PSA Intelligence Pte Ltd"

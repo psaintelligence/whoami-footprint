@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "whoami-footprint"
 dynamic = ["version"]
-description = "Session health check — see what the internet sees about you"
+description = "Session health-check web app reporting IP, geolocation, TLS fingerprint, browser observables, and leak signals."
 readme = "README.md"
 requires-python = ">=3.13"
 license = "Apache-2.0"

@@ -3,7 +3,7 @@
 FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
 
 LABEL org.opencontainers.image.title="whoami-footprint" \
-      org.opencontainers.image.description="Session health check — see what the internet sees about you" \
+      org.opencontainers.image.description="Session health-check web app reporting IP, geolocation, TLS fingerprint, browser observables, and leak signals." \
       org.opencontainers.image.url="https://github.com/psaintelligence/whoami-footprint" \
       org.opencontainers.image.source="https://github.com/psaintelligence/whoami-footprint" \
       org.opencontainers.image.licenses="Apache-2.0" \
